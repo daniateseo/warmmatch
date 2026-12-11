@@ -1,7 +1,7 @@
 export type Presupuesto = "<100k" | "100k-500k" | "500k-2M" | ">2M";
 export type CicloCompra = "inmediato" | "3m" | "6m" | "12m";
 
-export type Evento = { id: string; nombre: string; sede: string; ciudad: string; inicia_en: string; activo: boolean };
+export type Evento = { id: string; nombre: string; sede: string; ciudad: string; inicia_en: string; activo: boolean; spark_activo?: boolean };
 
 /** Perfil comercial (las 7 preguntas del formulario). Lo comparten asistentes y empresas. */
 export type PerfilComercial = {

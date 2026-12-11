@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PESOS } from "@/lib/scoring";
 import AtajoPerfil from "./AtajoPerfil";
+import NavSpark from "@/components/NavSpark";
 import s from "./home.module.css";
 
 const RESUELVE = [
@@ -132,6 +133,8 @@ export default function Hero() {
           </dl>
         </div>
       </section>
+
+      <NavSpark variante="teaser" />
 
       <section aria-labelledby="modulos-titulo" className={s.seccion}>
         <h2 id="modulos-titulo" className={s.h2}>Hoy y lo que viene</h2>

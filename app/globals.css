@@ -20,3 +20,14 @@ main.estado { max-width: 640px; margin: 12vh auto; padding: 0 24px; }
 .nav nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .nav nav a { color: var(--fg); text-decoration: none; font-size: 0.95rem; }
 .nav nav a:hover { color: var(--accent); }
+
+/* ---- Spark (solo visible si el evento lo activa) ---- */
+.nav .nav-spark { color: #d6336c; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .nav .nav-spark { color: #f06595; } }
+.spark-teaser { max-width: 1080px; margin: 48px auto 0; padding: 24px; border-radius: 18px; border: 1px solid #d6336c; background: #fde8ef; }
+@media (prefers-color-scheme: dark) { .spark-teaser { background: #3a1422; border-color: #f06595; } }
+.spark-teaser-eyebrow { margin: 0 0 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #d6336c; }
+.spark-teaser-titulo { margin: 0 0 8px; font-size: clamp(1.3rem, 3.5vw, 1.8rem); font-weight: 700; letter-spacing: -0.01em; }
+.spark-teaser-titulo span { color: #d6336c; }
+.spark-teaser-texto { margin: 0 0 16px; color: var(--muted); max-width: 62ch; }
+.spark-teaser-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: #d6336c; color: #fff; text-decoration: none; font-weight: 600; }
