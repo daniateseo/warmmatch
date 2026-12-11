@@ -228,3 +228,52 @@
 .columnaAhora li { font-weight: 500; }
 .moduloPronto { opacity: 0.7; cursor: default; }
 .pronto { align-self: flex-start; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+
+/* ===== Registration form — Executive Tech Noir (overrides above) ===== */
+.formIntro .eyebrow { font-family: var(--font-mono); letter-spacing: .1em; }
+.h2 :global(.serif) { color: var(--accent-text); }
+.form { background: var(--surface); border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgb(0 0 0 / .35); }
+.yaTienes { border-radius: var(--radius-lg); }
+.progresoCabecera { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .06em; }
+.progreso { height: 3px; background: var(--surface-2); }
+.progresoBarra { background: var(--gradient-warm); }
+.input { background: var(--bg); border-radius: var(--radius); }
+.input:focus { border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--accent-soft); }
+.tag { font-family: var(--font-mono); border-radius: var(--radius); color: var(--accent-text); }
+.chip span.chipCara { gap: 6px; background: var(--bg); border-radius: 999px; }
+.chip input:checked + span.chipCara { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+.chip input:checked + span::before { content: none; }
+.check { display: none; flex: none; }
+.chip input:checked + span .check { display: inline-block; }
+.chip input:focus-visible + span.chipCara { outline: 3px solid var(--accent-text); }
+.acciones { background: var(--surface); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.btnPrimario { color: var(--accent-ink); }
+
+.cargando { display: flex; align-items: center; gap: 10px; margin: 0; padding: 28px 0 32px; color: var(--muted); font-family: var(--font-mono); font-size: .85rem; }
+.cargandoPunto { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: latido var(--pulse-speed) ease-in-out infinite alternate; }
+@keyframes latido { from { opacity: .35; } to { opacity: 1; } }
+
+.modoElegido { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; font-size: .9rem; color: var(--muted); }
+.btnTexto { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.btnTexto:disabled { opacity: .6; cursor: not-allowed; }
+
+.modos { display: grid; gap: 12px; padding-bottom: 20px; }
+.modo {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; width: 100%; min-height: 76px;
+  padding: 16px 18px; text-align: left; font: inherit; color: var(--fg); cursor: pointer;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg);
+}
+.modo:hover, .modo:focus-visible { border-color: var(--accent-text); }
+.modo[data-tipo="business"] .modoIcono { color: var(--biz-text); }
+.modo[data-tipo="spark"] .modoIcono { color: var(--spark-soft); }
+.modo[data-tipo="spark"]:hover { border-color: var(--spark); }
+.modo[data-tipo="warm"] { border-color: transparent; background-image: linear-gradient(var(--bg), var(--bg)), var(--gradient-warm); background-origin: border-box; background-clip: padding-box, border-box; }
+.modo[data-tipo="warm"] .modoIcono { color: var(--warm); }
+.modoIcono { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); }
+.modoDoble { display: inline-flex; }
+.modoDoble svg + svg { margin-left: -4px; }
+.modoTexto { display: grid; gap: 2px; }
+.modoNombre { font-weight: 700; font-size: 1.1rem; }
+.modoDesc { color: var(--muted); font-size: .93rem; }
+.modoIr { color: var(--muted); font-family: var(--font-mono); }
+@media (prefers-reduced-motion: reduce) { .cargandoPunto { animation: none; } }

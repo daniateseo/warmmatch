@@ -1,15 +1,21 @@
 import Hero from "@/components/home/Hero";
 import FormularioPerfil from "@/components/home/FormularioPerfil";
-import s from "@/components/home/home.module.css";
+import { How, Modes, Network, Problem, RoomLive, Why } from "@/components/landing/Sections";
+import s from "@/components/landing/landing.module.css";
 
 export default function Inicio() {
   return (
-    <main className={s.main}>
+    <main className={s.root}>
       <Hero />
-      <FormularioPerfil />
-      <footer className={s.pie}>
-        WarmMatch · Hecho para Supabase Builder Day. Tus respuestas solo se usan para calcular matches en el evento.
-      </footer>
+      <Problem />
+      <How />
+      <Modes />
+      <RoomLive />
+      <Network />
+      <Why />
+      <div className={s.formWrap}>
+        <FormularioPerfil />
+      </div>
     </main>
   );
 }

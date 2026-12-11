@@ -1,0 +1,100 @@
+/* Live Screen — projector, 16:9. Business skin with Warm accents, scoped here so the user's saved mode is untouched.
+   Sizes use container units of the 16:9 stage, so it reads the same on a laptop and on a 4 m screen. */
+.screen {
+  --accent: var(--biz);
+  --accent-text: var(--biz-text);
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(200, 16, 46, 0.14);
+  --radius: 4px;
+  --radius-lg: 8px;
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; overflow: hidden;
+  background: var(--bg); color: var(--fg); font-family: var(--font-ui);
+}
+.stage {
+  position: relative; container-type: size; overflow: hidden;
+  width: min(100vw, 177.78vh); height: min(100vh, 56.25vw);
+  display: grid; gap: 2.4cqh 3cqw; padding: 3.6cqh 3.6cqw 0;
+  grid-template-columns: 1.2fr 1fr 0.9fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "top top top" "temp mid join" "tick tick tick";
+  background-image:
+    linear-gradient(rgba(42, 42, 51, .35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 42, 51, .35) 1px, transparent 1px);
+  background-size: 3cqh 3cqh;
+}
+
+/* slow pulse behind everything */
+.bg { position: absolute; left: 0; right: 0; top: 46%; z-index: 0; opacity: .28; pointer-events: none; }
+.bg svg { height: 22cqh; }
+.bg path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sweep 14s ease-in-out infinite; }
+@keyframes sweep { 0% { stroke-dashoffset: 1; } 55%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@media (prefers-reduced-motion: reduce) { .bg path { animation: none !important; stroke-dasharray: none; stroke-dashoffset: 0; } }
+.top, .temp, .mid, .join, .ticker { position: relative; z-index: 1; min-width: 0; min-height: 0; }
+
+/* header */
+.top { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
+.brand { margin: 0; display: flex; align-items: center; gap: 1cqw; font-weight: 700; font-size: 2.8cqh; letter-spacing: -0.01em; min-width: 0; }
+.brand svg { color: var(--accent-text); width: 3.6cqh; height: 3.6cqh; flex: none; }
+.sep { color: var(--dim); font-weight: 400; }
+.event { color: var(--muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conn { margin: 0; display: flex; align-items: center; gap: .8cqw; color: var(--muted); font-size: 2cqh; letter-spacing: .08em; text-transform: uppercase; flex: none; }
+.dot { width: 1.4cqh; height: 1.4cqh; border-radius: 50%; background: var(--dim); flex: none; }
+.dotOn { background: var(--accent); animation: beat 1.6s ease-out infinite; }
+@keyframes beat { 0% { box-shadow: 0 0 0 0 rgba(255, 90, 110, .6); } 100% { box-shadow: 0 0 0 1.4cqh rgba(255, 90, 110, 0); } }
+
+.eyebrow { margin: 0 0 1.6cqh; font-family: var(--font-mono); font-size: 1.9cqh; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
+.note { margin: 0; color: var(--muted); font-size: 2.1cqh; line-height: 1.35; }
+
+/* left: room temperature */
+.temp { grid-area: temp; display: flex; flex-direction: column; justify-content: center; }
+.temp .eyebrow { font-size: 2.4cqh; }
+.gaugeBox { width: 100%; max-width: 70cqh; }
+.gaugeBox figure { width: 100% !important; }
+.gaugeBox figcaption { gap: 1.2cqh; }
+.gaugeBox figcaption > span:first-child { font-size: 15cqh; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.gaugeBox figcaption > span:last-child { font-size: 2cqh; padding: .3cqh 1.2cqh; }
+.temp .note { margin-top: 2.4cqh; max-width: 40ch; }
+
+/* middle: counters, spark, industries */
+.mid { grid-area: mid; display: flex; flex-direction: column; justify-content: center; gap: 3.4cqh; }
+.counters { display: grid; gap: 1.6cqh; }
+.counter { margin: 0; display: flex; align-items: baseline; gap: 1.2cqw; }
+.num { font-family: var(--font-mono); font-weight: 700; font-size: 10cqh; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; min-width: 2ch; }
+.numHot { color: var(--accent-text); }
+.cLabel { font-size: 2.8cqh; color: var(--muted); }
+
+.spark {
+  margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: .5cqh 1cqw; padding: 1.4cqh 1.4cqw;
+  border: 1px solid rgba(255, 77, 109, .5); border-radius: var(--radius-lg); background: rgba(255, 77, 109, .08);
+  color: var(--spark-soft); font-size: 2.5cqh; font-weight: 600;
+}
+.spark svg { width: 3.2cqh; height: 3.2cqh; flex: none; }
+.spark :global(.mono) { color: var(--fg); font-size: 3cqh; }
+
+.bars ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3cqh; }
+.bars li { display: grid; grid-template-columns: 11em 1fr 3ch; align-items: center; gap: 1cqw; font-size: 2.2cqh; }
+.barName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barTrack { height: 1.5cqh; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.barFill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--warm), var(--biz)); transition: width .8s ease; }
+.barNum { font-family: var(--font-mono); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* right: QR */
+.join { grid-area: join; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 2.4cqh; }
+.qr {
+  width: min(100%, 52cqh); aspect-ratio: 1; padding: 2.4cqh; border-radius: var(--radius-lg); background: #F5F3F0;
+  box-shadow: 0 0 0 1px var(--line), 0 0 0 .8cqh var(--bg), 0 0 0 calc(.8cqh + 2px) var(--accent);
+}
+.qr svg { display: block; width: 100%; height: 100%; }
+.cta { margin: 0; font-size: 3.6cqh; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; max-width: 16em; text-wrap: balance; }
+.url { margin: 0; color: var(--muted); font-size: 1.9cqh; }
+.url :global(.mono) { color: var(--fg); }
+
+/* bottom ticker */
+.ticker {
+  grid-area: tick; margin: 0 -3.6cqw; padding: 0 3.6cqw; height: 10cqh;
+  display: flex; align-items: center; gap: 2cqw; border-top: 1px solid var(--line); background: rgba(23, 23, 29, .85);
+}
+.tickerTag { flex: none; display: inline-flex; align-items: center; gap: .8cqw; font-family: var(--font-mono); font-weight: 700; font-size: 2cqh; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); }
+.tickerMsg { margin: 0; font-size: 3.2cqh; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: tickIn .5s ease; }
+@keyframes tickIn { from { opacity: 0; transform: translateY(1.2cqh); } }
