@@ -4,7 +4,7 @@ import type { Evento } from "@/lib/types";
 import type { MiPerfil } from "@/lib/perfil-local";
 import { nivel } from "@/lib/scoring";
 import type { Match } from "./sala-utils";
-import { iniciales } from "./sala-utils";
+import { iniciales, TOP_N } from "./sala-utils";
 import s from "./sala.module.css";
 
 type Props = {
@@ -69,7 +69,7 @@ export default function Encabezado({
         </div>
       </div>
       <p className={s.nota}>
-        Cómo se calcula: promedio del score comercial (0–100) de tus {topN > 0 ? topN : TOP_TEXT} mejores matches en la
+        Cómo se calcula: promedio del score comercial (0–100) de tus {topN > 0 ? topN : TOP_N} mejores matches en la
         sala, porque en un evento realmente alcanzas unas 5 conversaciones de calidad. Encaje alto = score ≥ 70.
         Calculado para {perfil.nombre}
         {perfil.empresa ? ` (${perfil.empresa})` : ""}.
@@ -104,5 +104,3 @@ export default function Encabezado({
     </header>
   );
 }
-
-const TOP_TEXT = "5";

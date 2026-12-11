@@ -19,7 +19,7 @@ export default async function Home() {
     ["Supabase", sb],
   ];
   return (
-    <main>
+    <main className="estado">
       <h1>WarmMatch</h1>
       <p className="sub">Supabase Builder Day · estado de las conexiones</p>
       <ul>

@@ -41,8 +41,9 @@ export function normalizarPerfil(p: MiPerfil): MiPerfil {
 }
 
 export function esYo(perfil: MiPerfil, a: Asistente): boolean {
-  if (perfil.id) return a.id === perfil.id;
-  // Sin id guardado: evita que el propio registro aparezca si coincide nombre + empresa.
+  if (perfil.id && a.id === perfil.id) return true;
+  // Versiones anteriores del propio perfil (al editarlo se inserta una fila nueva) o perfil sin id:
+  // se excluyen si coinciden nombre + empresa.
   return (
     a.nombre.trim().toLowerCase() === perfil.nombre.trim().toLowerCase() &&
     a.empresa.trim().toLowerCase() === perfil.empresa.trim().toLowerCase()
