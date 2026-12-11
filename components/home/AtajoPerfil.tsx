@@ -3,22 +3,24 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { leerPerfil, type MiPerfil } from "@/lib/perfil-local";
+import { useT } from "@/lib/i18n";
 import s from "./home.module.css";
 
-/** Si ya hay perfil en este dispositivo, ofrece ir directo a la sala. */
+/** If this device already has a profile, offer a shortcut to the room. */
 export default function AtajoPerfil() {
+  const t = useT("form");
   const [perfil, setPerfil] = useState<MiPerfil | null>(null);
   useEffect(() => { setPerfil(leerPerfil()); }, []);
   if (!perfil) return null;
   return (
     <div className={s.atajo} role="status">
       <p>
-        <strong>Ya tienes perfil, {perfil.nombre.split(" ")[0]}.</strong>{" "}
-        <span>Tu sala te está esperando.</span>
+        <strong>{t("shortcut.title", { name: perfil.nombre.split(" ")[0] })}</strong>{" "}
+        <span>{t("shortcut.sub")}</span>
       </p>
       <div className={s.atajoAcciones}>
-        <Link href="/sala" className={s.btnPrimario}>Ir a tu sala</Link>
-        <a href="#perfil" className={s.btnSecundario}>Editar perfil</a>
+        <Link href="/room" className={s.btnPrimario}>{t("shortcut.go")}</Link>
+        <a href="#perfil" className={s.btnSecundario}>{t("shortcut.edit")}</a>
       </div>
     </div>
   );

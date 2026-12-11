@@ -1,6 +1,7 @@
 import type { Asistente } from "@/lib/types";
 import { calcularScore, type Score } from "@/lib/scoring";
 import type { MiPerfil } from "@/lib/perfil-local";
+import type { Lang } from "@/lib/i18n/core";
 
 export type Match = { asistente: Asistente; score: Score };
 
@@ -50,10 +51,10 @@ export function esYo(perfil: MiPerfil, a: Asistente): boolean {
   );
 }
 
-export function rankear(perfil: MiPerfil, asistentes: Asistente[]): Match[] {
+export function rankear(perfil: MiPerfil, asistentes: Asistente[], lang: Lang = "en"): Match[] {
   return asistentes
     .filter((a) => !esYo(perfil, a))
-    .map((a) => ({ asistente: a, score: calcularScore(perfil, a) }))
+    .map((a) => ({ asistente: a, score: calcularScore(perfil, a, lang) }))
     .sort((x, y) => y.score.total - x.score.total || x.asistente.nombre.localeCompare(y.asistente.nombre, "es"));
 }
 

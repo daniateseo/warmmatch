@@ -1,6 +1,8 @@
+"use client";
 /* WarmMatch brand primitives: Pulse line, Heart of nodes, Temperature gauge. Pure SVG, no client JS. */
 import s from "./brand.module.css";
-import { LEVEL_LABEL, level } from "@/lib/mode";
+import { level } from "@/lib/mode";
+import { useT } from "@/lib/i18n";
 
 /** ECG heartbeat that turns into a growth curve. Used as logo mark. */
 export function PulseMark({ size = 24 }: { size?: number }) {
@@ -48,13 +50,14 @@ export function HeartNodes({ size = 20, filled = false }: { size?: number; fille
 
 /** 180° temperature gauge with the degrees in mono. */
 export function Gauge({ value, size = 180, label }: { value: number; size?: number; label?: string }) {
+  const t = useT("common");
   const v = Math.max(0, Math.min(100, value));
   const lv = level(v);
   const angle = Math.PI * (1 - v / 100);
   const r = 80, cx = 100, cy = 96;
   const nx = cx + r * Math.cos(angle), ny = cy - r * Math.sin(angle);
   return (
-    <figure className={s.gauge} style={{ width: size }} aria-label={`${Math.round(v)} degrees, ${LEVEL_LABEL[lv]}`}>
+    <figure className={s.gauge} style={{ width: size }} aria-label={t("deg.aria", { n: Math.round(v), level: t(`level.${lv}`) })}>
       <svg viewBox="0 0 200 110" aria-hidden="true">
         <defs>
           <linearGradient id="wm-gauge" x1="0" x2="1">
@@ -70,7 +73,7 @@ export function Gauge({ value, size = 180, label }: { value: number; size?: numb
       </svg>
       <figcaption className={s.gaugeVal}>
         <span className={s.deg}>{Math.round(v)}°</span>
-        <span className={`lvl ${lv}`}>{label ?? LEVEL_LABEL[lv]}</span>
+        <span className={`lvl ${lv}`}>{label ?? t(`level.${lv}`)}</span>
       </figcaption>
     </figure>
   );
@@ -78,11 +81,12 @@ export function Gauge({ value, size = 180, label }: { value: number; size?: numb
 
 /** Degrees + level badge inline. */
 export function Temp({ value, big = false }: { value: number; big?: boolean }) {
+  const t = useT("common");
   const lv = level(value);
   return (
     <span className={`${s.temp} ${big ? s.tempBig : ""}`}>
       <span className={s.tempDeg}>{Math.round(value)}°</span>
-      <span className={`lvl ${lv}`}>{LEVEL_LABEL[lv]}</span>
+      <span className={`lvl ${lv}`}>{t(`level.${lv}`)}</span>
     </span>
   );
 }

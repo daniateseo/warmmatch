@@ -1,22 +1,27 @@
 "use client";
 
 import { useId } from "react";
+import { useLang, useT } from "@/lib/i18n";
+import { label } from "@/lib/labels";
 import s from "./home.module.css";
 
 type Base = {
   legend: string;
   tag?: string;
   ayuda?: string;
+  /** Stored values (Spanish, from OPCIONES). Shown with label(v, lang). */
   opciones: readonly string[];
-  etiqueta?: (v: string) => string;
   error?: string;
+  opcional?: boolean;
 };
 
 type Multi = Base & { multiple: true; valor: string[]; onChange: (v: string[]) => void };
 type Unico = Base & { multiple?: false; valor: string; onChange: (v: string) => void };
 
-/** Grupo de chips accesible: usa inputs nativos (checkbox / radio) estilizados como chips. */
+/** Accessible chip group: native checkboxes / radios styled as chips. */
 export default function Chips(props: Multi | Unico) {
+  const t = useT("form");
+  const lang = useLang();
   const name = useId();
   const ayudaId = `${name}-ayuda`;
   const errorId = `${name}-error`;
@@ -30,14 +35,20 @@ export default function Chips(props: Multi | Unico) {
       props.onChange(op);
     }
   };
+  const n = props.multiple ? props.valor.length : 0;
 
   return (
     <fieldset className={s.grupo} aria-describedby={describedBy} aria-invalid={props.error ? true : undefined}>
       <legend className={s.legend}>
         {props.tag && <span className={s.tag}>{props.tag}</span>}
-        {props.legend}
-        {props.multiple && props.valor.length > 0 && (
-          <span className={s.contador}>{props.valor.length} elegid{props.valor.length === 1 ? "o" : "os"}</span>
+        <span>
+          {props.legend}
+          {props.opcional && <span className={s.opcional}> {t("field.optional")}</span>}
+        </span>
+        {n > 0 && (
+          <span className={s.contador} aria-live="polite">
+            {n === 1 ? t("chips.countOne") : t("chips.countMany", { n })}
+          </span>
         )}
       </legend>
       {props.ayuda && <p id={ayudaId} className={s.ayuda}>{props.ayuda}</p>}
@@ -52,7 +63,12 @@ export default function Chips(props: Multi | Unico) {
               onChange={() => alternar(op)}
               className={s.srOnly}
             />
-            <span>{props.etiqueta ? props.etiqueta(op) : op}</span>
+            <span className={s.chipCara}>
+              <svg className={s.check} width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {label(op, lang)}
+            </span>
           </label>
         ))}
       </div>
