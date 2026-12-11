@@ -1,16 +1,9 @@
 /* Inicio (/) — mobile-first. Usa las variables de app/globals.css. */
 
 .main {
-  /* Tonos derivados del acento con contraste AA para texto y botones. */
-  --acento-texto: #b4460a;
-  --acento-boton: #c24d0b;
-  --acento-boton-hover: #a8420a;
   max-width: 1040px;
   margin: 0 auto;
   padding: 20px 18px 48px;
-}
-@media (prefers-color-scheme: dark) {
-  .main { --acento-texto: #ff8a4c; --acento-boton: #c24d0b; --acento-boton-hover: #d9580e; }
 }
 @media (min-width: 720px) { .main { padding: 32px 28px 64px; } }
 
@@ -30,7 +23,7 @@
   font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
 }
-.btnPrimario { background: var(--acento-boton); color: #fff; border: 1px solid var(--acento-boton); }
+.btnPrimario { background: var(--acento-boton); color: var(--accent-ink); border: 1px solid var(--acento-boton); }
 .btnPrimario:hover { background: var(--acento-boton-hover); border-color: var(--acento-boton-hover); }
 .btnSecundario { background: transparent; color: var(--fg); border: 1px solid var(--line); }
 .btnSecundario:hover { border-color: var(--fg); }

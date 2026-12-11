@@ -1,18 +1,9 @@
 /* ---------- base de la página ---------- */
 .main {
-  --accent-text: #b8470a;
-  --acento-boton: #c24d0b; /* blanco sobre este tono pasa AA (4.8:1) */
-  --ok-text: #157a41; /* verde legible en texto chico sobre fondo claro */
   --bajo-fg: var(--muted);
   max-width: 720px;
   margin: 0 auto;
   padding: 20px 16px 72px;
-}
-@media (prefers-color-scheme: dark) {
-  .main {
-    --accent-text: #ff9a5c;
-    --ok-text: #4cc27d;
-  }
 }
 @media (min-width: 640px) {
   .main {
@@ -82,7 +73,7 @@
   padding: 0 22px;
   border-radius: 999px;
   background: var(--acento-boton);
-  color: #fff;
+  color: var(--accent-ink);
   font-weight: 700;
   font-size: 1.05rem;
   text-decoration: none;
@@ -294,7 +285,7 @@
 }
 .badge_alto {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 .badge_medio {
   background: var(--accent-soft);

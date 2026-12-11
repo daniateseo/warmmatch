@@ -57,7 +57,7 @@
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
-.btn { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.btn { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); }
 .btn:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btnSec { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
