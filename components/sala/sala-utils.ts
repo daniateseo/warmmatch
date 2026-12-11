@@ -64,6 +64,11 @@ export function probabilidadSala(ranking: Match[]): number {
   return Math.round(top.reduce((s, m) => s + m.score.total, 0) / top.length);
 }
 
+/** "de tu mejor match" (N=1) o "de tus N mejores matches" (N>1), para la nota de cómo se calcula. */
+export function textoMejores(n: number): string {
+  return n === 1 ? "de tu mejor match" : `de tus ${n} mejores matches`;
+}
+
 export function iniciales(nombre: string): string {
   return nombre
     .split(/\s+/)

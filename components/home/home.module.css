@@ -53,7 +53,7 @@
 .atajo p { margin: 0; }
 .atajo span { color: var(--muted); }
 .atajoAcciones { display: flex; gap: 10px; flex-wrap: wrap; }
-.atajoAcciones .btnPrimario, .atajoAcciones .btnSecundario { min-height: 42px; padding: 0 18px; font-size: 0.95rem; }
+.atajoAcciones .btnPrimario, .atajoAcciones .btnSecundario { min-height: 44px; padding: 0 18px; font-size: 0.95rem; }
 @media (min-width: 720px) { .atajo { flex-direction: row; align-items: center; justify-content: space-between; } }
 
 /* ---------- secciones ---------- */
@@ -129,16 +129,16 @@
 .progresoCabecera { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
 .progreso { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .progresoBarra { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
-.pasos { display: flex; gap: 6px; margin: 12px 0 18px; }
+.pasos { display: flex; gap: 0; margin: 2px 0 8px -10px; }
 .pasoPunto {
-  /* área táctil de 24px con punto visible de 10px */
-  width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; border-radius: 50%;
+  /* área táctil de 44px con punto visible de 10px */
+  width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; border-radius: 50%;
 }
 .pasoPunto::after {
-  content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--line);
+  content: ""; position: absolute; inset: 17px; border-radius: 50%; background: var(--line);
 }
 .pasoPunto[data-estado="visto"]::after { background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-.pasoPunto[data-estado="actual"]::after { background: var(--accent); inset: 5px; }
+.pasoPunto[data-estado="actual"]::after { background: var(--accent); inset: 15px; }
 .pasoPunto:disabled { cursor: default; }
 
 .pasoTitulo { font-size: 1.3rem; margin: 0 0 4px; letter-spacing: -0.01em; outline: none; scroll-margin-top: 80px; }
@@ -168,7 +168,7 @@
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .chip span {
-  display: inline-flex; align-items: center; min-height: 42px; padding: 0 15px; border-radius: 999px;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--bg); color: var(--fg);
   font-size: 0.95rem; user-select: none; transition: background-color 0.12s, border-color 0.12s;
 }
@@ -201,6 +201,9 @@
 }
 @media (min-width: 720px) { .acciones { margin: 26px -24px 0; padding: 16px 24px; } }
 .acciones .btnPrimario { flex: 1; max-width: 280px; margin-left: auto; }
+.acciones > span:empty { display: none; }
+/* en teléfono el botón principal ocupa todo el ancho disponible (sin hueco a la izquierda en el paso 1) */
+@media (max-width: 719px) { .acciones .btnPrimario { max-width: none; } }
 
 .pie { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 

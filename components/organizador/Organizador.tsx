@@ -59,7 +59,7 @@ export default function Organizador() {
         </label>
       )}
 
-      {actual ? <Panel ev={actual} onError={setError} /> : null}
+      {actual ? <Panel key={actual.id} ev={actual} onError={setError} /> : null}
       <Crear onCreado={alCrear} onError={setError} abierto={!actual} />
     </main>
   );
@@ -123,6 +123,7 @@ function Panel({ ev, onError }: { ev: EventoAdmin; onError: (e: string | null) =
   const [config, setConfig] = useState<Config | null>(null);
   const [met, setMet] = useState<Metricas | null>(null);
   const [copiado, setCopiado] = useState<string | null>(null);
+  const [cargado, setCargado] = useState(false); // true tras la primera respuesta (aunque falle)
 
   useEffect(() => {
     const u = `${window.location.origin}/e/${ev.codigo}`;
@@ -132,7 +133,7 @@ function Panel({ ev, onError }: { ev: EventoAdmin; onError: (e: string | null) =
   }, [ev.codigo]);
 
   const refrescar = useCallback(async () => {
-    if (!supabase) return;
+    if (!supabase) { setCargado(true); return; }
     const [c, m] = await Promise.all([
       supabase.from("events").select("activo, spark_activo, sede, ciudad").eq("id", ev.id).maybeSingle(),
       supabase.rpc("evento_metricas", { p_event: ev.id, p_token: ev.token }),
@@ -140,6 +141,7 @@ function Panel({ ev, onError }: { ev: EventoAdmin; onError: (e: string | null) =
     if (c.data) setConfig(c.data as Config);
     if (m.error) onError(m.error.message.includes("No autorizado") ? "Esta llave de organizador no es válida para el evento." : m.error.message);
     else setMet((m.data as Metricas[])[0]);
+    setCargado(true);
   }, [ev, onError]);
 
   useEffect(() => { refrescar(); const t = setInterval(refrescar, 10000); return () => clearInterval(t); }, [refrescar]);
@@ -168,8 +170,11 @@ function Panel({ ev, onError }: { ev: EventoAdmin; onError: (e: string | null) =
       </div>
 
       <div className={s.controles}>
-        <div className={s.metricas} aria-live="polite">
-          <div><span className={s.num}>{met?.asistentes ?? "–"}</span><span>en la sala</span></div>
+        <div className={s.metricas} aria-live="polite" aria-busy={!cargado}>
+          <div>
+            {cargado ? <span className={s.num}>{met?.asistentes ?? "–"}</span> : <span className={`${s.skel} ${s.skelNum}`} aria-hidden="true" />}
+            <span>{cargado ? "en la sala" : "Cargando métricas…"}</span>
+          </div>
           {config?.spark_activo && <div><span className={s.num}>{met?.spark_perfiles ?? "–"}</span><span>en Spark</span></div>}
           {config?.spark_activo && <div><span className={s.num}>{met?.spark_matches ?? "–"}</span><span>matches Spark</span></div>}
         </div>
@@ -180,6 +185,15 @@ function Panel({ ev, onError }: { ev: EventoAdmin; onError: (e: string | null) =
           <a className={s.btnSec} href={`/e/${ev.codigo}`} onClick={() => fijarEvento({ id: ev.id, codigo: ev.codigo, nombre: ev.nombre })}>Entrar como asistente</a>
         </div>
 
+        {!cargado && (
+          <div className={s.toggles} aria-busy="true" aria-label="Cargando ajustes del evento">
+            <span className={`${s.skel} ${s.skelLinea}`} aria-hidden="true" />
+            <span className={`${s.skel} ${s.skelLinea}`} aria-hidden="true" />
+          </div>
+        )}
+        {cargado && !config && (
+          <p className={s.aviso}>No pudimos cargar los ajustes del evento. Reintentamos en unos segundos.</p>
+        )}
         {config && (
           <div className={s.toggles}>
             <label className={s.check}>
