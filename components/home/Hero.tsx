@@ -5,30 +5,34 @@ import s from "./home.module.css";
 
 const RESUELVE = [
   {
-    titulo: "Sabes cómo abordar",
-    texto: "Cada match trae un rompehielo concreto basado en lo que la otra persona busca. No necesitas ser bueno para el networking.",
+    titulo: "No es una lista de leads",
+    texto: "No te damos nombres para que tú filtres, persigas y des seguimiento. WarmMatch ya calculó con quién existe una probabilidad comercial real.",
   },
   {
-    titulo: "Priorizas por ajuste comercial",
-    texto: "No con quién quieres hablar, sino con quién tienes más probabilidad de hacer negocio: lo que ofreces contra lo que necesita, presupuesto y tiempos.",
+    titulo: "Lo hace por ti, ahí mismo",
+    texto: "Nada de agendar una cita, esperar semanas y descubrir después si había fit. El fit se evalúa en la sala, mientras la persona está a unos metros.",
   },
   {
-    titulo: "Sigues recibiendo oportunidades",
-    texto: "Después del evento, el agente aprende de una base histórica de empresas, cámaras, asociaciones y fundaciones, y te sigue recomendando con quién vender.",
+    titulo: "No dependes de tu labia",
+    texto: "Cada match llega con las razones y una frase para abrir la conversación. No necesitas ser bueno para el networking: WarmMatch hace esa parte.",
   },
 ];
+
+/** El proceso tradicional contra WarmMatch. */
+const ANTES = ["Recibes una lista de posibles clientes", "Tú eliges a quién buscar", "Das seguimiento y agendas cita", "Esperas días o semanas", "Recién ahí evalúas si hay fit"];
+const AHORA = ["Llenas 7 preguntas al llegar", "El agente lee la sala y calcula el score", "Te dice con quién sentarte y por qué", "Hablas hoy, con el fit ya medido"];
 
 const PASOS = [
   { n: "1", titulo: "Responde 7 preguntas", texto: "Industria, qué ofreces, qué buscas, presupuesto, tiempos, ciudad y tu red. Todo con un toque." },
   { n: "2", titulo: "El agente lee la sala", texto: "Compara tu perfil con cada asistente en tiempo real y le asigna un score de 0 a 100, con sus razones." },
-  { n: "3", titulo: "Ve directo a quien importa", texto: "Abre tu lista priorizada, usa el rompehielo y aprovecha el evento. Después, sigue en Oportunidades." },
+  { n: "3", titulo: "Siéntate con quien importa", texto: "Ve directo a tu mejor match con el rompehielo en la mano. El fit ya está medido: solo falta la conversación." },
 ];
 
 const MODULOS = [
-  { href: "#perfil", nombre: "Inicio", texto: "Crea tu perfil comercial con 7 preguntas." },
-  { href: "/sala", nombre: "WarmMatch", texto: "Quién está en la sala y con quién te conviene sentarte, en vivo." },
-  { href: "/oportunidades", nombre: "Oportunidades", texto: "Mapa y radar de empresas con probabilidad comercial fuera del evento." },
-  { href: "/recomienda", nombre: "Recomienda y gana", texto: "Conecta a alguien de tu red con una empresa y gana comisión si se cierra." },
+  { href: "#perfil", nombre: "Tu perfil", texto: "Crea tu perfil comercial con 7 preguntas.", pronto: false },
+  { href: "/sala", nombre: "WarmMatch", texto: "Quién está en la sala y con quién te conviene sentarte, en vivo.", pronto: false },
+  { href: "", nombre: "Después del evento", texto: "El agente sigue encontrando clientes potenciales con el mismo modelo de score.", pronto: true },
+  { href: "", nombre: "Recomienda y gana", texto: "Si el match no es para ti, recomiéndalo a tu red y gana comisión.", pronto: true },
 ];
 
 const FACTORES: { clave: keyof typeof PESOS; nombre: string }[] = [
@@ -51,8 +55,8 @@ export default function Hero() {
           Llega al evento sabiendo <span className={s.acento}>con quién sentarte</span>.
         </h1>
         <p className={s.lead}>
-          WarmMatch analiza quién está en la sala y te dice con quién tienes mayor potencial comercial, y por qué.
-          Sin adivinar y sin gastar la noche en conversaciones que no llevan a nada.
+          No es una lista de leads para que tú persigas. WarmMatch analiza quién está en la sala, mide la probabilidad
+          comercial real con cada persona y te dice con quién sentarte, y por qué. Lo hace por ti, ahí mismo.
         </p>
         <div className={s.ctas}>
           <a href="#perfil" className={s.btnPrimario}>Crear mi perfil</a>
@@ -79,6 +83,20 @@ export default function Hero() {
               <p>{r.texto}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="diferencia-titulo" className={s.seccion}>
+        <h2 id="diferencia-titulo" className={s.h2}>La diferencia</h2>
+        <div className={s.comparativa}>
+          <div className={s.columnaAntes}>
+            <h3 className={s.h3}>Networking de siempre</h3>
+            <ol>{ANTES.map((t) => <li key={t}>{t}</li>)}</ol>
+          </div>
+          <div className={s.columnaAhora}>
+            <h3 className={s.h3}>Con WarmMatch</h3>
+            <ol>{AHORA.map((t) => <li key={t}>{t}</li>)}</ol>
+          </div>
         </div>
       </section>
 
@@ -116,16 +134,17 @@ export default function Hero() {
       </section>
 
       <section aria-labelledby="modulos-titulo" className={s.seccion}>
-        <h2 id="modulos-titulo" className={s.h2}>Los 4 módulos</h2>
+        <h2 id="modulos-titulo" className={s.h2}>Hoy y lo que viene</h2>
         <div className={s.grid4}>
           {MODULOS.map((m) => {
             const contenido = (
               <>
                 <span className={s.moduloNombre}>{m.nombre}</span>
                 <span className={s.moduloTexto}>{m.texto}</span>
-                <span className={s.moduloIr} aria-hidden="true">→</span>
+                {m.pronto ? <span className={s.pronto}>Próximamente</span> : <span className={s.moduloIr} aria-hidden="true">→</span>}
               </>
             );
+            if (m.pronto) return <div key={m.nombre} className={`${s.modulo} ${s.moduloPronto}`}>{contenido}</div>;
             return m.href.startsWith("#") ? (
               <a key={m.href} href={m.href} className={s.modulo}>{contenido}</a>
             ) : (

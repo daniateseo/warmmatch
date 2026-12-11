@@ -25,6 +25,13 @@ export const ETIQUETA_TIPO: Record<Empresa["tipo"], string> = {
   fundacion: "Fundación",
 };
 
+export const PLURAL_TIPO: Record<Empresa["tipo"], [string, string]> = {
+  empresa: ["empresa", "empresas"],
+  camara: ["cámara", "cámaras"],
+  asociacion: ["asociación", "asociaciones"],
+  fundacion: ["fundación", "fundaciones"],
+};
+
 export const ORDEN_CICLO: Record<string, number> = { inmediato: 0, "3m": 1, "6m": 2, "12m": 3 };
 export const ORDEN_PRES: Record<string, number> = { "<100k": 0, "100k-500k": 1, "500k-2M": 2, ">2M": 3 };
 export const ETIQUETA_CICLO: Record<string, string> = { inmediato: "Inmediato", "3m": "3 meses", "6m": "6 meses", "12m": "12 meses" };

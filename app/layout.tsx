@@ -4,14 +4,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "WarmMatch",
-  description: "Con quién hablar en un evento, según su potencial comercial.",
+  description: "No es una lista de leads: WarmMatch te dice con quién sentarte en el evento según la probabilidad comercial real.",
 };
 
 const MODULOS = [
-  { href: "/", label: "Inicio" },
-  { href: "/sala", label: "WarmMatch" },
-  { href: "/oportunidades", label: "Oportunidades" },
-  { href: "/recomienda", label: "Recomienda y gana" },
+  { href: "/#perfil", label: "Mi perfil" },
+  { href: "/sala", label: "Mi sala" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
