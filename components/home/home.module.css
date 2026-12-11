@@ -126,6 +126,19 @@
 }
 @media (min-width: 720px) { .form { padding: 24px 24px 0; } }
 
+.ejemplo {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  margin: 0 0 16px; padding: 0 0 14px; border-bottom: 1px dashed var(--line);
+  font-size: 0.9rem; color: var(--muted);
+}
+.btnEjemplo {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px;
+  border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--accent) 60%, var(--line));
+  background: transparent; color: var(--acento-texto); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer;
+}
+.btnEjemplo:hover { background: var(--accent-soft); }
+.btnEjemplo:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btnEjemplo:disabled { opacity: 0.6; cursor: not-allowed; }
 .progresoCabecera { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
 .progreso { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .progresoBarra { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }

@@ -18,7 +18,6 @@ export const viewport: Viewport = {
 const MODULOS = [
   { href: "/#perfil", label: "Mi perfil" },
   { href: "/sala", label: "Mi sala" },
-  { href: "/organizador", label: "Organizadores" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -30,6 +29,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav aria-label="Principal">{MODULOS.map((m) => <Link key={m.href} href={m.href}>{m.label}</Link>)}<NavSpark /></nav>
         </header>
         {children}
+        <footer className="pie-global">
+          <Link href="/organizador">¿Organizas un evento?</Link>
+        </footer>
       </body>
     </html>
   );

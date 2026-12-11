@@ -12,7 +12,16 @@ export const SPARK = {
   busca: ["amistad", "cita", "algo serio", "lo que surja"] as const,
   planes: ["un café", "unos tragos", "una caminata", "un concierto", "una cena"] as const,
   intereses: ["café", "música en vivo", "viajes", "cine", "deporte", "senderismo", "gastronomía", "arte", "tecnología", "lectura", "baile", "mascotas"],
+  /** Reglas que se aceptan (junto con la mayoría de edad) antes de activar Spark. */
+  reglas: [
+    "Respeto ante todo: trata a los demás como quieres que te traten.",
+    "No insistas: si no hay match, no busques a la persona por otro lado.",
+    "El “no” es no, aquí y en la sala.",
+    "Reporta lo que te incomode: es anónimo y oculta a esa persona de inmediato.",
+  ],
+  motivosReporte: ["incomodidad", "lenguaje ofensivo", "perfil falso", "otro"] as const,
 };
+export type MotivoReporte = (typeof SPARK.motivosReporte)[number];
 
 export type SparkSesion = { id: string; token: string; alias: string; event_id: string };
 export type SparkCandidato = { id: string; alias: string; busca: string; plan_comun: boolean; intereses_comunes: string[]; afinidad: number; ya_te_interesa: boolean };
@@ -40,9 +49,15 @@ export async function sparkActivo(eventId = eventoActual().id): Promise<boolean>
   return Boolean(data?.spark_activo);
 }
 
-export async function unirse(datos: { alias: string; nombre_pila: string; busca: string; plan: string; intereses: string[] }, eventId = eventoActual().id) {
+/** `mayor_edad` debe ser true: confirma mayoría de edad y aceptación de reglas (el servidor lo vuelve a exigir). */
+export async function unirse(
+  datos: { alias: string; nombre_pila: string; busca: string; plan: string; intereses: string[]; mayor_edad: boolean },
+  eventId = eventoActual().id,
+) {
+  if (!datos.mayor_edad) throw new Error("Para usar Spark debes confirmar que eres mayor de edad y aceptar las reglas");
   const { data, error } = await cliente().rpc("spark_unirse", {
     p_event: eventId, p_alias: datos.alias, p_nombre_pila: datos.nombre_pila, p_busca: datos.busca, p_plan: datos.plan, p_intereses: datos.intereses,
+    p_mayor_edad: datos.mayor_edad,
   });
   if (error) throw new Error(error.message);
   const fila = (data as { id: string; token: string }[])[0];
@@ -67,6 +82,18 @@ export async function matches(s: SparkSesion): Promise<SparkMatch[]> {
   const { data, error } = await cliente().rpc("spark_matches", { p_id: s.id, p_token: s.token });
   if (error) throw new Error(error.message);
   return (data ?? []) as SparkMatch[];
+}
+
+/** Ocultar (bloquear): desaparecen el uno para el otro y se borra cualquier match entre ambos. */
+export async function bloquear(s: SparkSesion, para: string) {
+  const { error } = await cliente().rpc("spark_bloquear", { p_id: s.id, p_token: s.token, p_para: para });
+  if (error) throw new Error(error.message);
+}
+
+/** Reportar: guarda solo el motivo (nadie más lo ve) y además oculta a esa persona. */
+export async function reportar(s: SparkSesion, para: string, motivo: MotivoReporte) {
+  const { error } = await cliente().rpc("spark_reportar", { p_id: s.id, p_token: s.token, p_para: para, p_motivo: motivo });
+  if (error) throw new Error(error.message);
 }
 
 export async function salir(s: SparkSesion) {

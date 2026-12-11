@@ -62,6 +62,29 @@ function validarPaso(paso: number, b: Borrador): Errores {
   return e;
 }
 
+const azar = <T,>(xs: readonly T[]): T => xs[Math.floor(Math.random() * xs.length)];
+const variosAzar = <T,>(xs: readonly T[], n: number): T[] => [...xs].sort(() => Math.random() - 0.5).slice(0, n);
+const CARGOS_DEMO = ["Directora comercial", "Fundador", "Gerente de operaciones", "Head of Growth", "Director de TI", "Socia"];
+
+/** Perfil ficticio y verosímil para probar la app sin llenar el formulario (Builder Day). */
+function perfilEjemplo(): Borrador {
+  const servicios = variosAzar(OPCIONES.servicios, 2);
+  const necesidades = variosAzar(OPCIONES.servicios.filter((x) => !servicios.includes(x)), 2);
+  return {
+    nombre: `Invitado ${1000 + Math.floor(Math.random() * 9000)}`,
+    empresa: "Demo Builder Day",
+    cargo: azar(CARGOS_DEMO),
+    industria: azar(OPCIONES.industrias),
+    servicios,
+    necesidades,
+    presupuesto: azar(OPCIONES.presupuestos),
+    ciclo_compra: azar(OPCIONES.ciclos),
+    ciudad: azar(OPCIONES.ciudades),
+    asociaciones: variosAzar(OPCIONES.asociaciones, 1),
+    intereses: variosAzar(OPCIONES.intereses, 2),
+  };
+}
+
 function desdePerfil(p: MiPerfil): Borrador {
   return {
     nombre: p.nombre ?? "", empresa: p.empresa ?? "", cargo: p.cargo ?? "",
@@ -192,6 +215,14 @@ export default function FormularioPerfil() {
     else siguiente();
   };
 
+  const usarEjemplo = () => {
+    setB(perfilEjemplo());
+    setErrores({});
+    setErrorEnvio(null);
+    setMaxVisto(PASOS.length - 1);
+    setPaso(PASOS.length - 1); // último paso: solo falta tocar el botón final
+  };
+
   const progreso = Math.round(((paso + 1) / PASOS.length) * 100);
 
   return (
@@ -218,6 +249,12 @@ export default function FormularioPerfil() {
       </div>
 
       <form className={s.form} onSubmit={onSubmit} noValidate>
+        <div className={s.ejemplo}>
+          <span>¿Solo quieres probar?</span>
+          <button type="button" className={s.btnEjemplo} onClick={usarEjemplo} disabled={enviando}>
+            Probar con un perfil de ejemplo
+          </button>
+        </div>
         <div className={s.progresoCabecera}>
           <span>Paso {paso + 1} de {PASOS.length}</span>
           <span>{progreso}%</span>

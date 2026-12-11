@@ -40,3 +40,16 @@
 .aviso { border: 1px solid var(--spark); border-radius: 10px; padding: 10px 14px; background: var(--spark-soft); }
 .salida { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 @media (prefers-reduced-motion: no-preference) { .card { transition: transform 0.15s ease; } .card:hover { transform: translateY(-2px); } }
+/* Seguridad: reglas + consentimiento, ocultar y reportar */
+.reglas { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 4px; font-size: 0.95rem; }
+.consentimiento { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; cursor: pointer; min-height: 44px; padding-top: 6px; }
+.consentimiento input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--spark); flex: none; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.btnMini, .btnPeligro { min-height: 36px; border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--muted); }
+.btnMini:hover { color: var(--fg); border-color: var(--fg); }
+.btnPeligro { border-color: var(--bad); color: var(--bad); }
+.btnMini:disabled, .btnPeligro:disabled { opacity: 0.5; cursor: not-allowed; }
+.panelSeguridad { border-top: 1px dashed var(--line); padding-top: 8px; display: grid; gap: 8px; }
+.panelSeguridad p { margin: 0; }
+.campoMini { display: grid; gap: 4px; font-size: 0.9rem; font-weight: 600; }
+.campoMini select { font-size: 16px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }

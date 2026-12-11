@@ -38,6 +38,11 @@ main.estado { max-width: 640px; margin: 12vh auto; padding: 0 24px; }
   .nav nav a { padding: 0 8px; font-size: 0.875rem; }
 }
 
+/* pie global: enlace discreto para organizadores */
+.pie-global { max-width: 1040px; margin: 0 auto; padding: 8px 18px 28px; text-align: center; }
+.pie-global a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--muted); font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; }
+.pie-global a:hover { color: var(--fg); }
+
 /* ---- Spark (solo visible si el evento lo activa) ---- */
 .nav .nav-spark { color: #c2255c; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .nav .nav-spark { color: #f06595; } }
