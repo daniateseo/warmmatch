@@ -3,16 +3,16 @@
 const landing = {
   en: {
     /* 1 · hero */
-    "hero.eyebrow": "LIVE AT YOUR EVENT",
-    "hero.h1.lead": "300 people. 2 hours.",
-    "hero.h1.business": "Leave with the 5 that",
-    "hero.h1.business.em": "matter.",
-    "hero.h1.spark": "Leave with the one who",
-    "hero.h1.spark.em": "matters.",
-    "hero.sub.business": "Answer 7 questions. We read the room and tell you who to meet, and why.",
-    "hero.sub.spark": "Answer a few questions. We find the chemistry. Nobody knows, unless it's mutual.",
-    "hero.cta.business": "Find my table",
-    "hero.cta.spark": "Find my spark",
+    "hero.eyebrow": "A POTENTIAL SCORE, NOT A HUNCH",
+    "hero.h1.lead": "Not sure who in this room is worth your time?",
+    "hero.h1.business": "Business or chemistry?",
+    "hero.h1.business.em": "The data tells you.",
+    "hero.h1.spark": "Business or chemistry?",
+    "hero.h1.spark.em": "The data tells you.",
+    "hero.sub.business": "WarmMatch scores every person in the room from 0° to 100° — what you offer vs. what they need, budget and timing — and tells you who to talk to, why, and how to open.",
+    "hero.sub.spark": "Spark scores the chemistry with everyone who turned it on — interests, vibe and intent. Names appear only when it's mutual.",
+    "hero.cta.business": "See who to meet",
+    "hero.cta.spark": "Turn on Spark",
     "hero.how": "See how it works",
 
     /* 2 · problem */
@@ -20,7 +20,7 @@ const landing = {
     "problem.h2.business.em": "luck.",
     "problem.h2.spark": "Chemistry shouldn't be",
     "problem.h2.spark.em": "luck either.",
-    "problem.text.business": "You sit wherever there's a seat, talk to whoever is next to you, and leave with 40 business cards and zero deals.",
+    "problem.text.business": "300 people, 2 hours, and you pick who to talk to on gut feeling. You leave with 40 business cards and zero deals.",
     "problem.text.spark": "The right person was across the room. You never knew.",
 
     /* 3 · how it works */
@@ -117,16 +117,16 @@ const landing = {
   },
   es: {
     /* 1 · hero */
-    "hero.eyebrow": "EN VIVO EN TU EVENTO",
-    "hero.h1.lead": "300 personas. 2 horas.",
-    "hero.h1.business": "Llévate a las 5 que",
-    "hero.h1.business.em": "importan.",
-    "hero.h1.spark": "Llévate a quien",
-    "hero.h1.spark.em": "importa.",
-    "hero.sub.business": "Responde 7 preguntas. Leemos la sala y te decimos a quién conocer, y por qué.",
-    "hero.sub.spark": "Responde unas preguntas. Encontramos la química. Nadie se entera, a menos que sea mutuo.",
-    "hero.cta.business": "Encontrar mi mesa",
-    "hero.cta.spark": "Encontrar mi spark",
+    "hero.eyebrow": "UN SCORE DE POTENCIAL, NO UNA CORAZONADA",
+    "hero.h1.lead": "¿No sabes quién en esta sala tiene potencial para ti?",
+    "hero.h1.business": "¿Negocio o química?",
+    "hero.h1.business.em": "Los datos te lo dicen.",
+    "hero.h1.spark": "¿Negocio o química?",
+    "hero.h1.spark.em": "Los datos te lo dicen.",
+    "hero.sub.business": "WarmMatch califica de 0° a 100° a cada persona en la sala —lo que ofreces vs. lo que necesita, presupuesto y tiempos— y te dice con quién hablar, por qué y cómo empezar.",
+    "hero.sub.spark": "Spark mide la química con quienes lo activaron —intereses, estilo e intención—. Los nombres aparecen solo si es mutuo.",
+    "hero.cta.business": "Ver a quién conocer",
+    "hero.cta.spark": "Activar Spark",
     "hero.how": "Ver cómo funciona",
 
     /* 2 · problem */
@@ -134,7 +134,7 @@ const landing = {
     "problem.h2.business.em": "suerte.",
     "problem.h2.spark": "La química tampoco debería ser",
     "problem.h2.spark.em": "suerte.",
-    "problem.text.business": "Te sientas donde hay lugar, platicas con quien te tocó al lado y te vas con 40 tarjetas y cero negocios.",
+    "problem.text.business": "300 personas, 2 horas, y eliges con quién hablar por intuición. Te vas con 40 tarjetas y cero negocios.",
     "problem.text.spark": "La persona indicada estaba al otro lado de la sala. Nunca lo supiste.",
 
     /* 3 · how it works */
