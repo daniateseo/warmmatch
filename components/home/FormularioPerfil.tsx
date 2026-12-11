@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { guardarPerfil, leerPerfil, type MiPerfil } from "@/lib/perfil-local";
-import { EVENTO_DEMO_ID, OPCIONES, type CicloCompra, type Presupuesto } from "@/lib/types";
+import { OPCIONES, type CicloCompra, type Presupuesto } from "@/lib/types";
+import { eventoActual, type EventoActual } from "@/lib/evento-actual";
 import Chips from "./Chips";
 import { ETIQUETA_CICLO, ETIQUETA_PRESUPUESTO } from "./etiquetas";
 import s from "./home.module.css";
@@ -79,11 +80,13 @@ export default function FormularioPerfil() {
   const [enviando, setEnviando] = useState(false);
   const [errorEnvio, setErrorEnvio] = useState<string | null>(null);
   const [existente, setExistente] = useState<MiPerfil | null>(null);
+  const [evento, setEvento] = useState<EventoActual | null>(null);
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const primerRender = useRef(true);
 
   // Prellenar con el perfil guardado (solo en cliente, evita desajuste de hidratación).
   useEffect(() => {
+    setEvento(eventoActual());
     const p = leerPerfil();
     if (p) {
       setExistente(p);
@@ -131,8 +134,8 @@ export default function FormularioPerfil() {
     }
     setEnviando(true);
     setErrorEnvio(null);
+    const ev = eventoActual();
     const fila = {
-      event_id: EVENTO_DEMO_ID,
       nombre: b.nombre.trim(),
       empresa: b.empresa.trim(),
       cargo: b.cargo.trim() || null,
@@ -146,10 +149,21 @@ export default function FormularioPerfil() {
       intereses: b.intereses,
     };
     try {
-      const { data, error } = await supabase.from("attendees").insert(fila).select("id").single();
-      if (error) throw new Error(error.message);
+      const previo = leerPerfil();
+      let id: string; let token: string;
+      if (previo?.id && previo.token && previo.event_id === ev.id) {
+        // Ya estás en esta sala: se actualiza tu registro (sin duplicados).
+        const { error } = await supabase.rpc("perfil_actualizar", { p_id: previo.id, p_token: previo.token, p_perfil: fila });
+        if (error) throw new Error(error.message);
+        id = previo.id; token = previo.token;
+      } else {
+        const { data, error } = await supabase.rpc("evento_unirse", { p_codigo: ev.codigo, p_perfil: fila });
+        if (error) throw new Error(error.message);
+        const r = (data as { id: string; token: string }[])[0];
+        id = r.id; token = r.token;
+      }
       const perfil: MiPerfil = {
-        id: (data as { id: string }).id,
+        id, token, event_id: ev.id,
         nombre: fila.nombre,
         empresa: fila.empresa,
         cargo: fila.cargo ?? undefined,
@@ -183,13 +197,13 @@ export default function FormularioPerfil() {
   return (
     <section id="perfil" className={s.formSeccion} aria-labelledby="perfil-titulo">
       <div className={s.formIntro}>
-        <p className={s.eyebrow}>Tu perfil comercial</p>
+        <p className={s.eyebrow}>Tu perfil comercial{evento ? ` · ${evento.nombre}` : ""}</p>
         <h2 id="perfil-titulo" className={s.h2}>
           {existente ? "Edita tu perfil" : "7 preguntas, menos de un minuto"}
         </h2>
         <p className={s.lead}>
           {existente
-            ? "Cambia lo que necesites. Al guardar, te registramos de nuevo en la sala con tus datos actualizados."
+            ? (existente.event_id === evento?.id ? "Cambia lo que necesites. Al guardar, tu tarjeta en la sala se actualiza al instante." : `Revisa tus datos y entra a la sala de ${evento?.nombre ?? "este evento"}.`)
             : "Con esto el agente calcula tu score contra cada persona en la sala. Solo toca las opciones que apliquen."}
         </p>
         {existente && (

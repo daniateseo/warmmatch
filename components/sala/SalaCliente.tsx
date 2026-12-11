@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { leerPerfil, type MiPerfil } from "@/lib/perfil-local";
-import { EVENTO_DEMO_ID, type Asistente, type Evento } from "@/lib/types";
+import { type Asistente, type Evento } from "@/lib/types";
+import { eventoActual } from "@/lib/evento-actual";
 import { nivel } from "@/lib/scoring";
 import { normalizarAsistente, normalizarPerfil, probabilidadSala, rankear, TOP_N } from "./sala-utils";
 import TarjetaPerfil from "./TarjetaPerfil";
@@ -45,11 +46,12 @@ export default function SalaCliente() {
       return;
     }
     const sb = supabase;
+    const EVENTO_ID = perfil.event_id ?? eventoActual().id;
     let cancelado = false;
     (async () => {
       const [ev, as] = await Promise.all([
-        sb.from("events").select("id, nombre, sede, ciudad, inicia_en, activo").eq("id", EVENTO_DEMO_ID).maybeSingle(),
-        sb.from("attendees").select("*").eq("event_id", EVENTO_DEMO_ID).order("creado_en", { ascending: true }),
+        sb.from("events").select("id, nombre, sede, ciudad, inicia_en, activo, spark_activo, codigo").eq("id", EVENTO_ID).maybeSingle(),
+        sb.from("attendees").select("*").eq("event_id", EVENTO_ID).order("creado_en", { ascending: true }),
       ]);
       if (cancelado) return;
       if (ev.error || as.error) {
@@ -75,12 +77,13 @@ export default function SalaCliente() {
   useEffect(() => {
     if (!perfil || !supabase) return;
     const sb = supabase;
+    const EVENTO_ID = perfil.event_id ?? eventoActual().id;
     const timersMap = timers.current;
     const canal = sb
-      .channel(`sala-${EVENTO_DEMO_ID}`)
+      .channel(`sala-${EVENTO_ID}`)
       .on<Asistente>(
         "postgres_changes",
-        { event: "INSERT", schema: "public", table: "attendees", filter: `event_id=eq.${EVENTO_DEMO_ID}` },
+        { event: "INSERT", schema: "public", table: "attendees", filter: `event_id=eq.${EVENTO_ID}` },
         (payload) => {
           const a = normalizarAsistente(payload.new as Asistente);
           if (!a?.id) return;
@@ -98,6 +101,22 @@ export default function SalaCliente() {
           const viejo = timersMap.get(a.id);
           if (viejo) clearTimeout(viejo);
           timersMap.set(a.id, t);
+        },
+      )
+      .on<Asistente>(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "attendees", filter: `event_id=eq.${EVENTO_ID}` },
+        (payload) => {
+          const a = normalizarAsistente(payload.new as Asistente);
+          if (a?.id) setAsistentes((prev) => prev.map((x) => (x.id === a.id ? a : x)));
+        },
+      )
+      .on<Asistente>(
+        "postgres_changes",
+        { event: "DELETE", schema: "public", table: "attendees" },
+        (payload) => {
+          const id = (payload.old as { id?: string })?.id;
+          if (id) setAsistentes((prev) => prev.filter((x) => x.id !== id));
         },
       )
       .subscribe((status) => {

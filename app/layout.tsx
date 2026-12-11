@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 const MODULOS = [
   { href: "/#perfil", label: "Mi perfil" },
   { href: "/sala", label: "Mi sala" },
+  { href: "/organizador", label: "Organizadores" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

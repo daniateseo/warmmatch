@@ -1,6 +1,6 @@
 "use client";
 import { supabase } from "./supabase";
-import { EVENTO_DEMO_ID } from "./types";
+import { eventoActual } from "./evento-actual";
 
 /**
  * Modo Spark: capa opcional de afinidad personal.
@@ -20,7 +20,11 @@ export type SparkMatch = { id: string; alias: string; nombre_pila: string; plan:
 
 const KEY = "warmmatch:spark";
 export function leerSesion(): SparkSesion | null {
-  try { const s = localStorage.getItem(KEY); return s ? (JSON.parse(s) as SparkSesion) : null; } catch { return null; }
+  try {
+    const s = localStorage.getItem(KEY);
+    const ses = s ? (JSON.parse(s) as SparkSesion) : null;
+    return ses && ses.event_id === eventoActual().id ? ses : null; // cada evento tiene su propio Spark
+  } catch { return null; }
 }
 function guardarSesion(s: SparkSesion) { localStorage.setItem(KEY, JSON.stringify(s)); }
 export function borrarSesion() { localStorage.removeItem(KEY); }
@@ -30,13 +34,13 @@ function cliente() {
   return supabase;
 }
 
-export async function sparkActivo(eventId = EVENTO_DEMO_ID): Promise<boolean> {
+export async function sparkActivo(eventId = eventoActual().id): Promise<boolean> {
   if (!supabase) return false;
   const { data } = await supabase.from("events").select("spark_activo").eq("id", eventId).maybeSingle();
   return Boolean(data?.spark_activo);
 }
 
-export async function unirse(datos: { alias: string; nombre_pila: string; busca: string; plan: string; intereses: string[] }, eventId = EVENTO_DEMO_ID) {
+export async function unirse(datos: { alias: string; nombre_pila: string; busca: string; plan: string; intereses: string[] }, eventId = eventoActual().id) {
   const { data, error } = await cliente().rpc("spark_unirse", {
     p_event: eventId, p_alias: datos.alias, p_nombre_pila: datos.nombre_pila, p_busca: datos.busca, p_plan: datos.plan, p_intereses: datos.intereses,
   });
