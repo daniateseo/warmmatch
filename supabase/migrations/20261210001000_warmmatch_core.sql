@@ -1,0 +1,2 @@
+-- Aplicada vía MCP como "warmmatch_core": events, attendees, companies, referrals + RLS + realtime.
+-- Ver definición en Supabase (list_migrations). Datos demo ficticios en "seed_demo".

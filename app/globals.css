@@ -11,3 +11,12 @@ li strong { min-width: 80px; }
 .det { color: var(--muted); font-size: 0.95rem; }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; align-self: center; }
 .dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); }
+
+/* ---- shell compartido ---- */
+:root { --accent: #e8590c; --accent-soft: #fff0e6; --card: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --accent-soft: #3a2010; --card: #1c1b19; } }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 10; }
+.nav .marca { font-weight: 700; color: var(--accent); text-decoration: none; letter-spacing: -0.01em; }
+.nav nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.nav nav a { color: var(--fg); text-decoration: none; font-size: 0.95rem; }
+.nav nav a:hover { color: var(--accent); }
